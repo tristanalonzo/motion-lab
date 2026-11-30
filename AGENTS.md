@@ -120,7 +120,7 @@ Every experiment folder has exactly these five files:
     // root: the experiment's box. Use root.querySelector, never document.
     // lab.signal: pass as { signal: lab.signal } to any listener on window or
     //             document; the site removes them when the experiment leaves.
-    // lab.setCursor("hidden" | "circle" | "hand" | null): change the cursor for now.
+    // lab.setCursor("hidden" | "native" | "circle" | "hand" | null): change the cursor for now.
     return () => { /* optional cleanup: stop loops and timers */ };
   }
   ```

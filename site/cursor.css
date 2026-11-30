@@ -125,6 +125,19 @@
   html[data-custom-cursor] [data-cursor="native"] * {
     cursor: auto;
   }
+
+  /* lab.setCursor("native") asks for the system cursor wherever the mouse
+     is, not over one element, so there's no attribute for the rules above to
+     find. Go by the cursor's own data-state instead: while it's "native", the
+     system cursor is back everywhere, and the variable carries that inside
+     the experiment's box too. */
+  html[data-custom-cursor]:has(.cursor[data-state="native"]) {
+    --system-cursor: auto;
+  }
+  html[data-custom-cursor]:has(.cursor[data-state="native"]),
+  html[data-custom-cursor]:has(.cursor[data-state="native"]) * {
+    cursor: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
