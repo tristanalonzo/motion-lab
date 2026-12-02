@@ -20,6 +20,9 @@ and 001 (submit button, now a pill) are built. 002–005 are placeholder ideas,
 built whenever; they're not the priority. The site around them is.
 How to add an experiment: AGENTS.md, "The experiment contract".
 
+**Structure work:** SPEC.md has seven steps for keeping the repo easy to work
+in as it grows. Step 1 (the `py check.py` safety net) is done; step 2 is next.
+
 **Done 2026-10-25:** the list slides in on load; the cursor parks beside the
 title when the mouse is away (title makes room); 80ms wait before the hand;
 a pointer on the left edge aims at the selected row; on

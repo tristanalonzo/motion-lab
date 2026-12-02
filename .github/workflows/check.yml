@@ -1,0 +1,37 @@
+# GitHub runs this on every push. It's the same two checks the hooks in
+# .githooks/ run on each computer, repeated here in case a computer was never
+# set up with them. A red X next to a commit on GitHub means one of them failed.
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # every commit, not just the newest: the second check reads them all
+
+      - name: Experiments follow the contract
+        run: python3 check.py
+
+      - name: No credit lines in any commit message
+        run: |
+          # Same test as .githooks/pre-push: run each message through
+          # commit-msg, and if that changes it, it had a credit line.
+          bad=0
+          for commit in $(git rev-list HEAD); do
+            git log -1 --format=%B "$commit" > before.txt
+            cp before.txt after.txt
+            sh .githooks/commit-msg after.txt
+            if ! cmp -s before.txt after.txt; then
+              echo "$(git log -1 --format='%h %s' "$commit") has a credit line"
+              bad=1
+            fi
+          done
+          exit $bad

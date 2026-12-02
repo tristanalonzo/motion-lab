@@ -1,0 +1,4 @@
+# Files computers make by themselves. Never part of the project.
+__pycache__/
+.DS_Store
+Thumbs.db

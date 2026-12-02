@@ -1,0 +1,4 @@
+# Windows and Mac end lines differently. This makes git store one kind (LF)
+# no matter which computer made the commit, so files don't show as "changed"
+# just for moving between machines.
+* text=auto eol=lf

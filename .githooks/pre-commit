@@ -1,0 +1,19 @@
+#!/bin/sh
+# Runs check.py before every commit. If an experiment breaks the contract in
+# AGENTS.md, the commit stops and the list of what's wrong is printed.
+# Warnings are shown but don't stop anything.
+#
+# Turned on along with the other hooks by: sh .githooks/setup
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Python is called "py" on Windows and "python3" on a Mac.
+for python in py python3 python; do
+  if command -v "$python" >/dev/null 2>&1; then
+    "$python" check.py
+    exit $?
+  fi
+done
+
+echo "pre-commit: no Python found, so check.py didn't run." >&2
+exit 0

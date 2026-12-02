@@ -68,8 +68,13 @@ page loads.
 motion-lab/
   index.html             ← the one page: title, stage, cursor. Loads site/main.js
   serve.py               ← runs it locally, with caching off. Not used by GitHub Pages
+  check.py               ← checks every experiment against the contract below
   README.md              ← index + docs for the shared parts
+  ROADMAP.md             ← what's planned for the site, and what's done
+  SPEC.md                ← the plan for the repo's structure, step by step
   AGENTS.md              ← this file
+  .githooks/             ← checks git runs before a commit and before a push
+  .github/               ← the same checks, run by GitHub on every push
   site/                  ← the site's own code. Experiments never go here
     experiments.js       ← THE list: one line per experiment
     main.js              ← starts everything; keeps list, stage and address bar in sync
@@ -98,7 +103,9 @@ Numbered prefixes, three digits, matching the label in the list
 past 99. Never renumber or rename an existing folder: its name is its address
 (`#001-submit-button`).
 
-Adding an experiment: make the folder, add one line to `site/experiments.js`.
+Adding an experiment: make the folder, add one line to `site/experiments.js`,
+then run `py check.py`. It checks the folder against the contract below and
+says what's off. It also runs by itself before every commit.
 Planned ones can sit in that list with no folder; they show as "coming soon".
 
 ## The experiment contract

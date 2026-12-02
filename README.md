@@ -20,6 +20,7 @@ Then open http://localhost:8000. `serve.py` is `py -m http.server` plus one head
 
 1. Make a folder `NNN-name/` with `markup.html`, `style.css`, `script.js`, `about.html`, `README.md`.
 2. Add one line to `site/experiments.js`.
+3. Run `py check.py`. It checks every experiment against the contract and lists what's off: `ERROR` lines break a rule, `warn` lines are worth a look. It also runs before every commit, and on GitHub after every push.
 
 What goes in each file: AGENTS.md, "The experiment contract".
 
