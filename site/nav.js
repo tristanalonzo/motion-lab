@@ -321,5 +321,10 @@ export function createNav(experiments, onSelect) {
       target.closest("input, textarea, select, [contenteditable]") !== null;
   }
 
-  return { select };
+  // Put the keyboard on the selected row, for when it has nowhere better to be.
+  function focus() {
+    items[selected].focus({ preventScroll: true });
+  }
+
+  return { select, focus };
 }

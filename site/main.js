@@ -85,6 +85,25 @@ function rememberAddress(index) {
 }
 
 
+// ---------- keeping the keyboard ----------
+// Press ↓ with the keyboard on the i button, and if the next experiment is a
+// planned one, the i button switches off under it. Same with </>, or with a
+// button inside the experiment that's leaving. The browser then drops the
+// keyboard back to the top of the page, a moment later, and the next Tab
+// starts over from the title. So check whether that's about to happen, and
+// put the keyboard on the list instead: that's where the arrow keys were
+// already going.
+//
+// "Went away" is one of: a disabled button, a link with its address taken
+// away (toolbar.js does that to </>), or anything inside something inert
+// (stage.js makes the leaving experiment inert). For the experiment,
+// activeElement is its box itself: the box keeps what's inside it private.
+
+function lostTheKeyboard(element) {
+  return element.matches(":disabled, a:not([href]), [inert], [inert] *");
+}
+
+
 // ---------- the list drives everything ----------
 
 const nav = createNav(EXPERIMENTS, (index) => {
@@ -95,10 +114,16 @@ const nav = createNav(EXPERIMENTS, (index) => {
     ? "tristan’s motion lab"
     : `${experiment.number} — ${experiment.name} · tristan’s motion lab`;
 
+  const keyboardWasOn = document.activeElement;
+
   // The neighbours get their files fetched early, so stepping to them is instant.
   showExperiment(experiment, [EXPERIMENTS[index - 1], EXPERIMENTS[index + 1]]);
   updateToolbar(experiment);
   updateAbout(experiment); // shuts the panel: its notes are about one experiment
+
+  // If the keyboard was on something that just went away, hand it to the list.
+  if (lostTheKeyboard(keyboardWasOn)) nav.focus();
+
   refreshCursor(); // whatever is under a still mouse may have just changed
 });
 
