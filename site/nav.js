@@ -252,6 +252,10 @@ export function createNav(experiments, onSelect) {
   window.addEventListener("wheel", (e) => {
     if (!listIsVisible()) return;
     if (e.defaultPrevented) return; // an experiment is using the wheel itself
+    // Ctrl + scroll is the browser zooming the page, and so is a pinch on a
+    // trackpad (browsers send it as a wheel with ctrlKey set). Leave it alone,
+    // like the two-finger pinch on phones below.
+    if (e.ctrlKey) return;
 
     const now = performance.now();
     if (now - lastWheelTime > 200) wheelTotal = 0; // a fresh scroll; forget old leftovers
